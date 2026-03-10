@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KLine Readings & Case Forms Overview</title>
+  <title>KLine Readings Overview</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -12,12 +12,10 @@
       --line: #e6ecf4;
       --text: #182235;
       --muted: #6f7c91;
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --orange: #f97316;
       --red: #ef4444;
+      --green: #22c55e;
       --blue: #3b82f6;
-      --light-blue: #60a5fa;
+      --purple: #8b5cf6;
       --shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
       --radius: 20px;
     }
@@ -33,11 +31,12 @@
     }
 
     .wrap {
-      max-width: 1220px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    .hero, .card {
+    .hero,
+    .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -60,18 +59,12 @@
       color: var(--muted);
       font-size: 14px;
       line-height: 1.6;
-      max-width: 800px;
-    }
-
-    .section-title {
-      margin: 26px 0 14px;
-      font-size: 20px;
-      font-weight: 700;
+      max-width: 760px;
     }
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
       margin-top: 18px;
     }
@@ -102,6 +95,12 @@
       line-height: 1.5;
     }
 
+    .section-title {
+      margin: 26px 0 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -110,7 +109,7 @@
 
     .card {
       padding: 18px;
-      min-height: 330px;
+      min-height: 320px;
     }
 
     .card h3 {
@@ -127,13 +126,14 @@
 
     .chart-box {
       position: relative;
-      height: 235px;
+      height: 230px;
     }
 
-    .notes-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .notes {
       margin-top: 18px;
     }
 
@@ -156,132 +156,73 @@
       line-height: 1.55;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 8px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    th {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1;
-    }
-
-    .badge.green { background: rgba(34,197,94,0.12); color: #15803d; }
-    .badge.amber { background: rgba(245,158,11,0.12); color: #b45309; }
-    .badge.red { background: rgba(239,68,68,0.12); color: #b91c1c; }
-    .badge.blue { background: rgba(59,130,246,0.12); color: #1d4ed8; }
-
     @media (max-width: 980px) {
-      .stats, .grid, .notes-grid {
+      .stats,
+      .grid {
         grid-template-columns: 1fr;
+      }
+
+      .full-width {
+        grid-column: auto;
       }
     }
 
     @media (max-width: 900px) {
-      body { padding: 16px; }
+      body {
+        padding: 16px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <section class="hero">
-      <h1>KLine Readings & Case Forms Overview</h1>
+      <h1>KLine Readings Overview</h1>
       <p>
-        Consolidated overview of patient case forms and device readings, showing case activity first followed by core reading trends and distributions.
+        Focused view of December 2025 and January 2026 reading activity, highlighting monthly volume and core vital sign trends over the two-month period.
       </p>
       <div class="stats" id="topStats"></div>
     </section>
 
     <div class="section-title">Readings</div>
     <section class="grid">
+    
+
       <div class="card">
-        <h3>Blood Pressure Classification</h3>
-        <p>Distribution of blood pressure readings across normal, elevated, and high ranges.</p>
-        <div class="chart-box"><canvas id="bpChart"></canvas></div>
+        <h3>Blood Pressure Trend</h3>
+        <p>Systolic, diastolic, and pulse readings recorded from Dec 2025 to Jan 2026.</p>
+        <div class="chart-box"><canvas id="bpTrendChart"></canvas></div>
       </div>
 
       <div class="card">
-        <h3>BMI Classification</h3>
-        <p>Distribution of BMI readings across standard body mass categories.</p>
-        <div class="chart-box"><canvas id="bmiChart"></canvas></div>
+        <h3>SpO2 Trend</h3>
+        <p>Oxygen saturation trend across Dec 2025 and Jan 2026.</p>
+        <div class="chart-box"><canvas id="spo2TrendChart"></canvas></div>
       </div>
 
       <div class="card">
-        <h3>Temperature Distribution</h3>
-        <p>Valid temperature readings grouped into normal and fever ranges.</p>
-        <div class="chart-box"><canvas id="tempChart"></canvas></div>
+        <h3>BMI Trend</h3>
+        <p>BMI readings across Dec 2025 and Jan 2026.</p>
+        <div class="chart-box"><canvas id="bmiTrendChart"></canvas></div>
       </div>
 
-      <div class="card">
-        <h3>Reading Count by Month</h3>
-        <p>Monthly observation activity based on recorded reading timestamps.</p>
+      <div class="card ">
+        <h3>Temperature Trend</h3>
+        <p>Temperature readings across Dec 2025 and Jan 2026 after excluding invalid outliers.</p>
+        <div class="chart-box"><canvas id="tempTrendChart"></canvas></div>
+      </div>
+        <div class="card full-width">
+        <h3>Readings by Month</h3>
+        <p>Total reading activity across the two most recent active months in scope.</p>
         <div class="chart-box"><canvas id="monthChart"></canvas></div>
       </div>
     </section>
 
-    <div class="section-title">Case Forms</div>
-    <section class="grid">
-     
-
-      <div class="card">
-        <h3>Cases by Vessel</h3>
-        <p>Number of case forms submitted per vessel.</p>
-        <div class="chart-box"><canvas id="vesselChart"></canvas></div>
-      </div>
-
-      <div class="card">
-        <h3>Medical Emergency Split</h3>
-        <p>Count of case forms marked as emergency versus non-emergency.</p>
-        <div class="chart-box"><canvas id="emergencyChart"></canvas></div>
-      </div>
-
-
-    </section>
-
-    <section class="notes-grid">
+    <section class="notes">
       <div class="card">
         <h3>Key Notes</h3>
-        <p>Simple summary points from the readings and case form data.</p>
+        <p>Simple summary points from the current two-month reading view.</p>
         <div class="simple-list" id="notesList"></div>
-      </div>
-
-      <div class="card">
-        <h3>Case Form Summary</h3>
-        <p>Overview of patient case form records currently captured in the dataset.</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Metric</th>
-                <th>Value</th>
-              </tr>
-            </thead>
-            <tbody id="caseSummaryTable"></tbody>
-          </table>
-        </div>
       </div>
     </section>
   </div>
@@ -321,14 +262,6 @@
         { id: 1202, type: 'Temperature', temperature: 36.9, time: '2025-01-23 17:48:23' }
       ];
 
-      const caseRows = [
-        { caseId: 240, patientName: 'Test Captain', date: '2025-12-30', time: '08:49:00', vesselName: 'SHARQ', callerName: 'Test Captain', medicalEmergency: 'No', presentIllness: '', symptoms: '', treatmentGiven: '', bloodPressure: '', pulse: '', temperature: '', oxygenSaturation: '', status: 'Open', createdAt: '2025-12-30 08:50:51' },
-        { caseId: 239, patientName: 'Jhun-jhun Española Santiago', date: '2025-12-30', time: '06:12:00', vesselName: 'SHARQ', callerName: 'Juan N. Estelles Jr.', medicalEmergency: 'No', presentIllness: 'Pain in right stomach', symptoms: 'Right stomach', treatmentGiven: '', bloodPressure: 'Systolic : 112 , Diastolic : 63', pulse: '65', temperature: '36.5', oxygenSaturation: '98', status: 'Open', createdAt: '2025-12-30 06:22:02' },
-        { caseId: 214, patientName: 'Test Captain', date: '2025-12-11', time: '00:32:00', vesselName: 'SHARQ', callerName: 'Test Captain', medicalEmergency: 'Yes', presentIllness: '', symptoms: '', treatmentGiven: '', bloodPressure: '', pulse: '', temperature: '', oxygenSaturation: '', status: 'Open', createdAt: '2025-12-11 00:33:09' },
-        { caseId: 62, patientName: 'Arvin Jeric Casapao Autor', date: '2025-02-02', time: '23:26:00', vesselName: 'Cable Innovator', callerName: 'Daniel Leonard GREIG', medicalEmergency: 'No', presentIllness: '', symptoms: '', treatmentGiven: '', bloodPressure: 'Systolic : 129 , Diastolic : 82', pulse: '78', temperature: '', oxygenSaturation: '', status: 'Open', createdAt: '2025-02-02 23:30:36' },
-        { caseId: 57, patientName: 'Arvin Jeric Casapao Autor', date: '2025-01-23', time: '18:37:00', vesselName: 'Cable Innovator', callerName: 'Daniel Leonard GREIG', medicalEmergency: 'No', presentIllness: 'Test send', symptoms: 'Test send', treatmentGiven: '', bloodPressure: '', pulse: '', temperature: '36.9', oxygenSaturation: '', status: 'Open', createdAt: '2025-01-23 18:54:41' }
-      ];
-
       function parseDate(dateStr) {
         const [datePart, timePart = '00:00:00'] = String(dateStr).split(' ');
         const [year, month, day] = datePart.split('-').map(Number);
@@ -336,93 +269,76 @@
         return new Date(year, month - 1, day, hour || 0, minute || 0, second || 0);
       }
 
+      function formatShortDate(dateStr) {
+        const d = parseDate(dateStr);
+        return d.toLocaleString('en-US', { month: 'short', day: 'numeric' });
+      }
+
       function monthKey(dateStr) {
         const d = parseDate(dateStr);
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
       }
 
-      function formatMonth(key) {
+      function monthLabelFromKey(key) {
         const [year, month] = key.split('-').map(Number);
         const d = new Date(year, month - 1, 1);
         return d.toLocaleString('en-US', { month: 'short', year: 'numeric' });
       }
 
-      function aggregateCountsBy(items, keyFn) {
-        const result = {};
-        items.forEach(item => {
-          const key = keyFn(item);
-          result[key] = (result[key] || 0) + 1;
-        });
-        return result;
-      }
+      const focusMonths = ['2025-12', '2026-01'];
+      const focusReadingRows = readingRows.filter(r => focusMonths.includes(monthKey(r.time)));
 
-      function countBy(items, classifier, order) {
-        const result = {};
-        order.forEach(key => { result[key] = 0; });
-        items.forEach(item => {
-          const key = classifier(item);
-          if (key && result[key] !== undefined) result[key] += 1;
-        });
-        return result;
-      }
+      const bpRows = focusReadingRows
+        .filter(r => r.type === 'Blood Pressure')
+        .sort((a, b) => parseDate(a.time) - parseDate(b.time));
 
-      function classifyBP(r) {
-        const s = Number(r.systolic || 0);
-        const d = Number(r.diastolic || 0);
-        if (s >= 130 || d >= 80) return 'High';
-        if (s >= 120 && d < 80) return 'Elevated';
-        return 'Normal';
-      }
+      const spo2Rows = focusReadingRows
+        .filter(r => r.type === 'Oximeter')
+        .sort((a, b) => parseDate(a.time) - parseDate(b.time));
 
-      function classifyTemp(r) {
-        const t = Number(r.temperature || 0);
-        if (t < 30) return null;
-        return t <= 37.4 ? 'Normal' : 'Fever';
-      }
+      const bmiRows = focusReadingRows
+        .filter(r => r.type === 'BMI')
+        .sort((a, b) => parseDate(a.time) - parseDate(b.time));
 
-      function classifyBMI(r) {
-        const b = Number(r.bmi || 0);
-        if (b < 18.5) return 'Underweight';
-        if (b < 25) return 'Normal';
-        if (b < 30) return 'Overweight';
-        return 'Obese';
-      }
+      const tempRows = focusReadingRows
+        .filter(r => r.type === 'Temperature' && Number(r.temperature) >= 30)
+        .sort((a, b) => parseDate(a.time) - parseDate(b.time));
 
-      const bpRows = readingRows.filter(r => r.type === 'Blood Pressure');
-      const tempRows = readingRows.filter(r => r.type === 'Temperature' && Number(r.temperature) >= 30);
-      const bmiRows = readingRows.filter(r => r.type === 'BMI');
+      const monthCounts = { '2025-12': 0, '2026-01': 0 };
+      focusReadingRows.forEach(r => {
+        monthCounts[monthKey(r.time)] += 1;
+      });
 
-      const bpCounts = countBy(bpRows, classifyBP, ['Normal', 'Elevated', 'High']);
-      const tempCounts = countBy(tempRows, classifyTemp, ['Normal', 'Fever']);
-      const bmiCounts = countBy(bmiRows, classifyBMI, ['Underweight', 'Normal', 'Overweight', 'Obese']);
+      const monthLabels = focusMonths.map(monthLabelFromKey);
+      const monthValues = focusMonths.map(m => monthCounts[m]);
 
-      const readingMonthCounts = aggregateCountsBy(readingRows, row => monthKey(row.time));
-      const readingMonthEntries = Object.entries(readingMonthCounts).sort((a, b) => a[0].localeCompare(b[0]));
-      const readingMonthLabels = readingMonthEntries.map(([k]) => formatMonth(k));
-      const readingMonthValues = readingMonthEntries.map(([, v]) => v);
+      const caseCounts = {
+  "2025-12": 3,
+  "2026-01": 1
+};
 
-      const statusCounts = aggregateCountsBy(caseRows, row => row.status || 'Unknown');
-      const vesselCounts = aggregateCountsBy(caseRows, row => row.vesselName || 'Unknown');
-      const emergencyCounts = aggregateCountsBy(caseRows, row => row.medicalEmergency === 'Yes' ? 'Emergency' : 'Non-Emergency');
-
-      const caseVitals = {
-        'Blood Pressure': caseRows.filter(r => r.bloodPressure && r.bloodPressure.trim()).length,
-        'Pulse': caseRows.filter(r => r.pulse && String(r.pulse).trim()).length,
-        'Temperature': caseRows.filter(r => r.temperature && String(r.temperature).trim()).length,
-        'SpO2': caseRows.filter(r => r.oxygenSaturation && String(r.oxygenSaturation).trim()).length
-      };
-
-      const totalReadings = readingRows.length;
-      const totalCases = caseRows.length;
-      const emergencyCases = emergencyCounts['Emergency'] || 0;
-      const openCases = statusCounts['Open'] || 0;
-
-      const topStats = [
-        { label: 'Total case forms', value: totalCases, sub: 'Patient case forms currently recorded.' },
-        { label: 'Open cases', value: openCases, sub: 'Case forms currently still open.' },
-        { label: 'Emergency cases', value: emergencyCases, sub: 'Case forms marked as medical emergency.' },
-        { label: 'Total readings', value: totalReadings, sub: 'All device readings in the dataset.' }
-      ];
+const topStats = [
+  {
+    label: 'Case Forms (Dec 2025)',
+    value: caseCounts['2025-12'],
+    sub: 'Case forms created in Dec 2025.'
+  },
+  {
+    label: 'Case Forms (Jan 2026)',
+    value: caseCounts['2026-01'],
+    sub: 'Case forms created in Jan 2026.'
+  },
+  {
+    label: 'Readings in Dec 2025',
+    value: monthCounts['2025-12'],
+    sub: 'Total device readings captured in Dec 2025.'
+  },
+  {
+    label: 'Readings in Jan 2026',
+    value: monthCounts['2026-01'],
+    sub: 'Total device readings captured in Jan 2026.'
+  }
+];
 
       document.getElementById('topStats').innerHTML = topStats.map(s => `
         <div class="stat">
@@ -433,32 +349,16 @@
       `).join('');
 
       const notes = [
-        `All ${totalCases} case forms are currently open, and ${emergencyCases} case is marked as a medical emergency.`,
-        `Blood pressure readings are mixed, with ${bpCounts.High} readings in the high range and ${bpCounts.Elevated} in the elevated range.`,
-        `BMI readings are concentrated within the normal range with minimal variation across the dataset.`,
-        `Temperature readings are largely normal after excluding the invalid 2.3°C temperature entry.`
+        `Reading activity is higher in Jan 2026 than in Dec 2025.`,
+        `Blood pressure now shows systolic, diastolic, and pulse together for easier comparison.`,
+        `BMI readings remain stable within a narrow range across the two-month period.`,
+        `Temperature readings remain largely stable after excluding the invalid 2.3°C entry.`
       ];
 
       document.getElementById('notesList').innerHTML = notes.map(note => `
         <div class="simple-item">
           <div class="desc">${note}</div>
         </div>
-      `).join('');
-
-      const caseSummaryRows = [
-        { metric: 'Total case forms', value: `<span class="badge blue">${totalCases}</span>` },
-        { metric: 'Open cases', value: `<span class="badge amber">${openCases}</span>` },
-        { metric: 'Emergency cases', value: `<span class="badge red">${emergencyCases}</span>` },
-        { metric: 'Vessels represented', value: `<span class="badge green">${Object.keys(vesselCounts).length}</span>` },
-        { metric: 'Cases with blood pressure recorded', value: `<span class="badge blue">${caseVitals['Blood Pressure']}</span>` },
-        { metric: 'Cases with temperature recorded', value: `<span class="badge blue">${caseVitals['Temperature']}</span>` }
-      ];
-
-      document.getElementById('caseSummaryTable').innerHTML = caseSummaryRows.map(row => `
-        <tr>
-          <td>${row.metric}</td>
-          <td>${row.value}</td>
-        </tr>
       `).join('');
 
       const barOptions = {
@@ -488,12 +388,12 @@
         }
       };
 
-      const doughnutOptions = {
+      const lineOptions = {
         responsive: true,
         maintainAspectRatio: false,
-        cutout: '62%',
         plugins: {
           legend: {
+            display: true,
             position: 'bottom',
             labels: {
               color: '#6f7c91',
@@ -508,18 +408,32 @@
             padding: 12,
             cornerRadius: 12
           }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: '#6f7c91', font: { size: 12 } }
+          },
+          y: {
+            beginAtZero: false,
+            grid: { color: '#eef2f8' },
+            ticks: { color: '#6f7c91' }
+          }
+        },
+        elements: {
+          line: { tension: 0.35, borderWidth: 2.5 },
+          point: { radius: 4, hoverRadius: 5 }
         }
       };
 
-      function buildBarChart(id, labels, values, colors) {
-        const ctx = document.getElementById(id);
-        new Chart(ctx, {
+      function buildBarChart(id, labels, values, color) {
+        new Chart(document.getElementById(id), {
           type: 'bar',
           data: {
             labels,
             datasets: [{
               data: values,
-              backgroundColor: colors,
+              backgroundColor: labels.map(() => color),
               borderWidth: 0
             }]
           },
@@ -527,30 +441,91 @@
         });
       }
 
-      function buildDoughnutChart(id, labels, values, colors) {
-        const ctx = document.getElementById(id);
-        new Chart(ctx, {
-          type: 'doughnut',
+      function buildLineChart(id, labels, values, color, label) {
+        new Chart(document.getElementById(id), {
+          type: 'line',
           data: {
             labels,
             datasets: [{
+              label,
               data: values,
-              backgroundColor: colors,
-              borderWidth: 0
+              borderColor: color,
+              backgroundColor: color,
+              fill: false
             }]
           },
-          options: doughnutOptions
+          options: lineOptions
         });
       }
 
-      buildDoughnutChart('bpChart', ['Normal', 'Elevated', 'High'], [bpCounts.Normal, bpCounts.Elevated, bpCounts.High], ['#22c55e', '#f59e0b', '#ef4444']);
-      buildDoughnutChart('bmiChart', ['Underweight', 'Normal', 'Overweight', 'Obese'], [bmiCounts.Underweight, bmiCounts.Normal, bmiCounts.Overweight, bmiCounts.Obese], ['#60a5fa', '#22c55e', '#f59e0b', '#ef4444']);
-      buildDoughnutChart('tempChart', ['Normal', 'Fever'], [tempCounts.Normal, tempCounts.Fever], ['#3b82f6', '#ef4444']);
-      buildBarChart('monthChart', readingMonthLabels, readingMonthValues, '#3b82f6');
+      buildBarChart('monthChart', monthLabels, monthValues, '#FFDE21');
 
-      buildBarChart('vesselChart', Object.keys(vesselCounts), Object.values(vesselCounts), ['#3b82f6', '#22c55e']);
-      buildBarChart('emergencyChart', Object.keys(emergencyCounts), Object.values(emergencyCounts), ['#ef4444', '#22c55e']);
-      buildBarChart('caseVitalsChart', Object.keys(caseVitals), Object.values(caseVitals), ['#3b82f6', '#22c55e', '#f59e0b', '#ef4444']);
+      new Chart(document.getElementById('bpTrendChart'), {
+        type: 'line',
+        data: {
+          labels: bpRows.map(r => formatShortDate(r.time)),
+          datasets: [
+            {
+              label: 'Systolic',
+              data: bpRows.map(r => Number(r.systolic)),
+              borderColor: '#ef4444',
+              backgroundColor: '#ef4444',
+              fill: false,
+              tension: 0.35,
+              pointRadius: 4,
+              hoverRadius: 5,
+              borderWidth: 2.5
+            },
+            {
+              label: 'Diastolic',
+              data: bpRows.map(r => Number(r.diastolic)),
+              borderColor: '#3b82f6',
+              backgroundColor: '#3b82f6',
+              fill: false,
+              tension: 0.35,
+              pointRadius: 4,
+              hoverRadius: 5,
+              borderWidth: 2.5
+            },
+            {
+              label: 'Pulse',
+              data: bpRows.map(r => Number(r.pulse)),
+              borderColor: '#22c55e',
+              backgroundColor: '#22c55e',
+              fill: false,
+              tension: 0.35,
+              pointRadius: 4,
+              hoverRadius: 5,
+              borderWidth: 2.5
+            }
+          ]
+        },
+        options: lineOptions
+      });
+
+      buildLineChart(
+        'spo2TrendChart',
+        spo2Rows.map(r => formatShortDate(r.time)),
+        spo2Rows.map(r => Number(r.spo2)),
+        '#22c55e',
+        'SpO2'
+      );
+
+      buildLineChart(
+        'bmiTrendChart',
+        bmiRows.map(r => formatShortDate(r.time)),
+        bmiRows.map(r => Number(r.bmi)),
+        '#8b5cf6',
+        'BMI'
+      );
+
+      buildLineChart(
+        'tempTrendChart',
+        tempRows.map(r => formatShortDate(r.time)),
+        tempRows.map(r => Number(r.temperature)),
+        '#3b82f6',
+        'Temperature'
+      );
     });
   </script>
 </body>
